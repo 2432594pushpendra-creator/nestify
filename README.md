@@ -85,7 +85,7 @@ nestify/
 ### 2. Clone and Install Dependencies
 ```bash
 # Clone the repository
-git clone <repository_url>
+git clone <git clone https://github.com/2432594pushpendra-creator/nestify.git>
 cd nestify
 
 # Install all required npm packages
