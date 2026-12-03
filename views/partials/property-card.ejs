@@ -1,0 +1,101 @@
+<% 
+  const propId = property.id || property._id || property.slug;
+  const isFav = (locals.favorites && (locals.favorites.includes(property.id) || locals.favorites.includes(property.slug) || locals.favorites.includes(String(property._id))));
+  const mainImage = (property.images && property.images.length > 0) ? property.images[0] : 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80';
+%>
+
+<article class="property-card" data-card-id="<%= propId %>">
+  <!-- Card Image Wrap -->
+  <div class="card-image-wrap">
+    <img 
+      src="<%= mainImage %>" 
+      alt="<%= property.title %>" 
+      class="card-image" 
+      loading="lazy"
+      onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80';"
+    >
+
+    <!-- Badges -->
+    <div class="card-badge-top-left">
+      <% if (property.featured) { %>
+        <span class="badge-featured">Featured</span>
+      <% } %>
+      <span class="badge-type"><%= property.propertyType %></span>
+    </div>
+
+    <!-- Favorite Heart Toggle -->
+    <button 
+      type="button" 
+      class="fav-btn <%= isFav ? 'is-favorite' : '' %>" 
+      data-id="<%= propId %>"
+      aria-label="Save to favourites"
+      title="Save to favourites"
+    >
+      <%= isFav ? '❤️' : '🤍' %>
+    </button>
+  </div>
+
+  <!-- Card Body -->
+  <div class="card-body">
+    <div class="card-price-row">
+      <div class="card-rent">
+        <%= typeof formatINR === 'function' ? formatINR(property.rentMonthly) : '₹' + property.rentMonthly.toLocaleString('en-IN') %>
+        <span class="card-rent-period">/month</span>
+      </div>
+      <% if (property.furnishing) { %>
+        <span class="card-furnishing"><%= property.furnishing %></span>
+      <% } %>
+    </div>
+
+    <h3 class="card-title">
+      <a href="/properties/<%= property.slug || propId %>" title="<%= property.title %>">
+        <%= property.title %>
+      </a>
+    </h3>
+
+    <div class="card-location">
+      <span>📍</span>
+      <span><%= property.locality %>, <strong><%= property.city %></strong></span>
+    </div>
+
+    <!-- Specs Row -->
+    <div class="card-specs">
+      <div class="spec-item">
+        <strong><%= property.bhk %> BHK</strong>
+        <span>Bedrooms</span>
+      </div>
+      <div class="spec-item">
+        <strong><%= property.bathrooms %></strong>
+        <span>Baths</span>
+      </div>
+      <div class="spec-item">
+        <strong><%= property.areaSqFt %></strong>
+        <span>sq ft</span>
+      </div>
+    </div>
+
+    <!-- Amenities Chips -->
+    <% if (property.amenities && property.amenities.length > 0) { %>
+      <div class="card-amenities-tags">
+        <% property.amenities.slice(0, 3).forEach(function(amenity) { %>
+          <span class="amenity-chip">✓ <%= amenity %></span>
+        <% }); %>
+        <% if (property.amenities.length > 3) { %>
+          <span class="amenity-chip">+<%= property.amenities.length - 3 %> more</span>
+        <% } %>
+      </div>
+    <% } %>
+
+    <!-- Card Footer -->
+    <div class="card-footer">
+      <div class="card-owner-info">
+        <span>Owner: </span>
+        <strong><%= (property.owner && property.owner.name) ? property.owner.name.split(' ')[0] : 'Verified Host' %></strong>
+        <span style="color: #f59e0b; font-size: 0.8rem;">★ <%= (property.owner && property.owner.rating) || 4.8 %></span>
+      </div>
+      <a href="/properties/<%= property.slug || propId %>" class="btn btn-sm btn-outline">
+        View Details &rarr;
+      </a>
+    </div>
+  </div>
+</article>

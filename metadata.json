@@ -1,0 +1,6 @@
+{
+  "name": "LeaseStay",
+  "description": "Full-stack rental property platform Nestify with Node.js, Express, EJS, and MongoDB with fallback demo support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

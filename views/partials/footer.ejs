@@ -1,0 +1,85 @@
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info -->
+        <div class="footer-brand">
+          <a href="/" class="brand-logo" style="color: #ffffff;">
+            <div class="brand-icon">🏠</div>
+            <span>Nest<strong style="color: #60a5fa;">ify</strong></span>
+          </a>
+          <p>
+            Nestify is India's verified residential rental discovery network. We simplify home leasing with transparent rent pricing, verified owner listings, instant tour booking, and direct contact.
+          </p>
+          <div style="margin-top: 18px;">
+            <span class="viva-badge">Full-Stack Academic Project: Node.js • Express • EJS • MongoDB</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-heading">Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/properties">All Rental Properties</a></li>
+            <li><a href="/favorites">Saved Favourites</a></li>
+            <li><a href="/contact">Help & Contact</a></li>
+            <li><a href="/login">Tenant / Owner Sign In</a></li>
+            <li><a href="/signup">Create New Account</a></li>
+          </ul>
+        </div>
+
+        <!-- Top Cities -->
+        <div>
+          <h4 class="footer-heading">Top Rental Cities</h4>
+          <ul class="footer-links">
+            <li><a href="/properties?city=Kanpur">Rent in Kanpur</a></li>
+            <li><a href="/properties?city=Noida">Rent in Noida</a></li>
+            <li><a href="/properties?city=Delhi">Rent in Delhi NCR</a></li>
+            <li><a href="/properties?city=Bangalore">Rent in Bangalore</a></li>
+            <li><a href="/properties?city=Mumbai">Rent in Mumbai</a></li>
+            <li><a href="/properties?city=Lucknow">Rent in Lucknow</a></li>
+            <li><a href="/properties?city=Hyderabad">Rent in Hyderabad</a></li>
+            <li><a href="/properties?city=Pune">Rent in Pune</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Support -->
+        <div>
+          <h4 class="footer-heading">Office & Support</h4>
+          <div class="footer-contact-item">
+            <span>📍</span>
+            <span>Civil Lines, Kanpur, Uttar Pradesh 208001 / Sector 62, Noida</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>📞</span>
+            <span>+91 98712 34567 / +91 94150 88219</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>✉️</span>
+            <span>support@nestify.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>⏰</span>
+            <span>Mon - Sat: 9:00 AM - 8:00 PM IST</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div>
+          &copy; <%= locals.currentYear || 2025 %> Nestify Technologies Pvt Ltd. All rights reserved.
+        </div>
+        <div>
+          <span>Designed with HTML5, CSS3, Vanilla JavaScript, Express & EJS</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/main.js"></script>
+  <script src="/js/favorites.js"></script>
+  <script src="/js/filters.js"></script>
+</body>
+</html>

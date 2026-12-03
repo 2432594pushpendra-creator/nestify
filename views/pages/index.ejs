@@ -1,0 +1,259 @@
+<%- include('../partials/header') %>
+
+<main>
+  <!-- Hero Section with Search Engine -->
+  <section class="hero-section">
+    <div class="hero-bg-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-tag">
+        <span>✨</span> Verified Rental Homes in Premier Indian Cities
+      </div>
+
+      <h1 class="hero-title">
+        Find Your Next Home With <span>Zero Stress</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Explore 30+ handpicked apartments, villas, builder floors, and studios across Kanpur, Delhi, Noida, Lucknow, Bangalore, Mumbai, and Hyderabad.
+      </p>
+
+      <!-- Large Interactive Search Box -->
+      <div class="hero-search-box">
+        <form action="/properties" method="GET" class="hero-search-form">
+          <!-- City Selector -->
+          <div class="search-field">
+            <label for="searchCity">City / Location</label>
+            <select name="city" id="searchCity">
+              <option value="All Cities">All Indian Cities</option>
+              <% allCities.forEach(function(city) { %>
+                <option value="<%= city %>"><%= city %></option>
+              <% }); %>
+            </select>
+          </div>
+
+          <!-- Property Type Selector -->
+          <div class="search-field">
+            <label for="searchType">Property Type</label>
+            <select name="propertyType" id="searchType">
+              <option value="All Types">All Property Types</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Villa">Independent Villa</option>
+              <option value="Builder Floor">Builder Floor</option>
+              <option value="Studio">Studio Apartment</option>
+              <option value="Penthouse">Penthouse</option>
+              <option value="Independent House">Independent House</option>
+            </select>
+          </div>
+
+          <!-- Bedroom Selector -->
+          <div class="search-field">
+            <label for="searchBHK">Bedrooms (BHK)</label>
+            <select name="bhk" id="searchBHK">
+              <option value="All BHK">Any BHK</option>
+              <option value="1">1 BHK</option>
+              <option value="2">2 BHK</option>
+              <option value="3">3 BHK</option>
+              <option value="4">4+ BHK Luxury</option>
+            </select>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary btn-lg" style="height: 100%;">
+            <span>🔍 Search Rentals</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Quick City Filters -->
+      <div class="hero-quick-cities">
+        <span>Popular searches:</span>
+        <a href="/properties?city=Kanpur" class="hero-quick-link">Kanpur</a>
+        <a href="/properties?city=Noida" class="hero-quick-link">Noida</a>
+        <a href="/properties?city=Delhi" class="hero-quick-link">Delhi</a>
+        <a href="/properties?city=Bangalore" class="hero-quick-link">Bangalore</a>
+        <a href="/properties?city=Lucknow" class="hero-quick-link">Lucknow</a>
+        <a href="/properties?city=Mumbai" class="hero-quick-link">Mumbai</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Rental Cities Section -->
+  <section class="section-padding" style="background-color: #ffffff;">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-badge">Prime Locations</span>
+        <h2 class="section-title">Explore Homes By City</h2>
+        <p class="section-subtitle">Browse verified rental apartments and houses in key economic hubs across India</p>
+      </div>
+
+      <div class="cities-grid">
+        <!-- Kanpur -->
+        <a href="/properties?city=Kanpur" class="city-card">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80" alt="Rent in Kanpur" class="city-card-img" loading="lazy">
+          <div class="city-card-overlay"></div>
+          <div class="city-card-content">
+            <h3 class="city-card-title">Kanpur</h3>
+            <span class="city-card-count"><%= cityStats['Kanpur'] || 5 %> Verified Homes</span>
+          </div>
+        </a>
+
+        <!-- Noida & NCR -->
+        <a href="/properties?city=Noida" class="city-card">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" alt="Rent in Noida" class="city-card-img" loading="lazy">
+          <div class="city-card-overlay"></div>
+          <div class="city-card-content">
+            <h3 class="city-card-title">Noida</h3>
+            <span class="city-card-count"><%= cityStats['Noida'] || 4 %> Verified Homes</span>
+          </div>
+        </a>
+
+        <!-- Bangalore -->
+        <a href="/properties?city=Bangalore" class="city-card">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="Rent in Bangalore" class="city-card-img" loading="lazy">
+          <div class="city-card-overlay"></div>
+          <div class="city-card-content">
+            <h3 class="city-card-title">Bangalore</h3>
+            <span class="city-card-count"><%= cityStats['Bangalore'] || 4 %> Verified Homes</span>
+          </div>
+        </a>
+
+        <!-- Delhi -->
+        <a href="/properties?city=Delhi" class="city-card">
+          <img src="https://images.unsplash.com/photo-1502005229762-ae1b460020e2?auto=format&fit=crop&w=600&q=80" alt="Rent in Delhi" class="city-card-img" loading="lazy">
+          <div class="city-card-overlay"></div>
+          <div class="city-card-content">
+            <h3 class="city-card-title">Delhi</h3>
+            <span class="city-card-count"><%= cityStats['Delhi'] || 4 %> Verified Homes</span>
+          </div>
+        </a>
+
+        <!-- Mumbai -->
+        <a href="/properties?city=Mumbai" class="city-card">
+          <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=600&q=80" alt="Rent in Mumbai" class="city-card-img" loading="lazy">
+          <div class="city-card-overlay"></div>
+          <div class="city-card-content">
+            <h3 class="city-card-title">Mumbai</h3>
+            <span class="city-card-count"><%= cityStats['Mumbai'] || 3 %> Verified Homes</span>
+          </div>
+        </a>
+
+        <!-- Lucknow -->
+        <a href="/properties?city=Lucknow" class="city-card">
+          <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=600&q=80" alt="Rent in Lucknow" class="city-card-img" loading="lazy">
+          <div class="city-card-overlay"></div>
+          <div class="city-card-content">
+            <h3 class="city-card-title">Lucknow</h3>
+            <span class="city-card-count"><%= cityStats['Lucknow'] || 3 %> Verified Homes</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Rental Properties Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-badge">Handpicked Rentals</span>
+        <h2 class="section-title">Featured Properties</h2>
+        <p class="section-subtitle">Premium verified residences with outstanding amenities, top ratings, and prime connectivity</p>
+      </div>
+
+      <div class="properties-grid">
+        <% featured.forEach(function(property) { %>
+          <%- include('../partials/property-card', { property: property }) %>
+        <% }); %>
+      </div>
+
+      <div style="text-align: center; margin-top: 48px;">
+        <a href="/properties" class="btn btn-primary btn-lg">
+          View All 32+ Rental Properties &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Propositions / Why Choose Nestify -->
+  <section class="section-padding" style="background-color: #ffffff; border-top: 1px solid var(--border-light);">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-badge">Why Nestify</span>
+        <h2 class="section-title">A Seamless Rental Experience</h2>
+        <p class="section-subtitle">We cut through the noise of misleading listings and excessive brokerage fees</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px;">
+        <div style="padding: 28px; background: #f8fafc; border-radius: var(--radius-lg); border: 1px solid var(--border-light);">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">🛡️</div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--dark);">100% Verified Owners</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Every listing undergoes ownership document verification and photo validation before going live on the platform.</p>
+        </div>
+
+        <div style="padding: 28px; background: #f8fafc; border-radius: var(--radius-lg); border: 1px solid var(--border-light);">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">💰</div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--dark);">Transparent Pricing</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">No unexpected surprise costs. Clear breakdown of monthly rent, security deposit, and maintenance charges in INR.</p>
+        </div>
+
+        <div style="padding: 28px; background: #f8fafc; border-radius: var(--radius-lg); border: 1px solid var(--border-light);">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">📅</div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--dark);">Instant Visit Scheduling</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Book convenient site visits directly with property owners and receive instant confirmation with complete address details.</p>
+        </div>
+
+        <div style="padding: 28px; background: #f8fafc; border-radius: var(--radius-lg); border: 1px solid var(--border-light);">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">📜</div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--dark);">Digital Lease Assistance</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Legally compliant e-stamped rental agreements generated online with biometric doorstep execution options.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-badge">Simple 3 Steps</span>
+        <h2 class="section-title">How Nestify Works</h2>
+        <p class="section-subtitle">From searching your dream home to signing your lease</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; text-align: center;">
+        <div style="background: #ffffff; padding: 36px 24px; border-radius: var(--radius-xl); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);">
+          <div style="width: 56px; height: 56px; line-height: 56px; background: var(--primary-light); color: var(--primary); border-radius: 50%; margin: 0 auto 20px; font-size: 1.4rem; font-weight: 800;">1</div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; color: var(--dark);">Filter & Shortlist</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">Filter by your favorite Indian city, BHK requirements, budget in rupees, and save favourites with one click.</p>
+        </div>
+
+        <div style="background: #ffffff; padding: 36px 24px; border-radius: var(--radius-xl); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);">
+          <div style="width: 56px; height: 56px; line-height: 56px; background: var(--accent-light); color: var(--accent); border-radius: 50%; margin: 0 auto 20px; font-size: 1.4rem; font-weight: 800;">2</div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; color: var(--dark);">Schedule a Free Tour</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">Send an inquiry directly to the verified owner or agent with your preferred date to inspect the house in person.</p>
+        </div>
+
+        <div style="background: #ffffff; padding: 36px 24px; border-radius: var(--radius-xl); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);">
+          <div style="width: 56px; height: 56px; line-height: 56px; background: #ecfdf5; color: #10b981; border-radius: 50%; margin: 0 auto 20px; font-size: 1.4rem; font-weight: 800;">3</div>
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; color: var(--dark);">Move In Hassle-Free</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">Finalize terms, complete digital KYC, pay security deposit, and receive keys to your new home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="background: linear-gradient(135deg, #1e293b, #0f172a); color: #ffffff; padding: 64px 0; border-top: 1px solid var(--border-light);">
+    <div class="container" style="text-align: center; max-width: 760px;">
+      <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 14px;">Are You a Property Owner?</h2>
+      <p style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 28px;">
+        List your rental flat or villa on Nestify and connect with pre-screened, verified tenants within 48 hours. Zero listing fees for introductory hosts.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <a href="/signup" class="btn btn-primary btn-lg">List Your Property Free</a>
+        <a href="/properties" class="btn btn-outline btn-lg" style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: transparent;">Browse All Properties</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

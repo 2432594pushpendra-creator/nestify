@@ -1,0 +1,298 @@
+<%- include('../partials/header') %>
+
+<% 
+  const propId = property.id || property._id || property.slug;
+  const isFav = (locals.favorites && (locals.favorites.includes(property.id) || locals.favorites.includes(property.slug) || locals.favorites.includes(String(property._id))));
+  const images = (property.images && property.images.length > 0) ? property.images : ['https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80'];
+%>
+
+<main class="section-padding" style="padding-top: 28px;">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+      <a href="/">Home</a> / 
+      <a href="/properties">Rentals</a> / 
+      <a href="/properties?city=<%= property.city %>"><%= property.city %></a> / 
+      <span style="color: var(--dark);"><%= property.title %></span>
+    </div>
+
+    <!-- Header Section -->
+    <div class="details-header">
+      <div class="details-title-row">
+        <div>
+          <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
+            <span class="badge-type" style="position: static;"><%= property.propertyType %></span>
+            <span class="card-furnishing"><%= property.furnishing %></span>
+            <% if (property.featured) { %>
+              <span class="badge-featured" style="position: static;">Featured</span>
+            <% } %>
+          </div>
+          <h1 class="details-title"><%= property.title %></h1>
+          <div class="details-address">
+            <span>📍</span>
+            <span><%= property.fullAddress %></span>
+          </div>
+        </div>
+
+        <div class="details-price-badge">
+          <div class="details-price">
+            <%= formatINR(property.rentMonthly) %>
+            <span class="card-rent-period" style="font-size: 1rem;">/month</span>
+          </div>
+          <div class="details-price-sub">
+            Deposit: <%= formatINR(property.securityDeposit) %> • Maintenance: <%= formatINR(property.maintenanceCharges) %>/mo
+          </div>
+          <div style="margin-top: 10px;">
+            <button 
+              type="button" 
+              class="fav-btn <%= isFav ? 'is-favorite' : '' %>" 
+              data-id="<%= propId %>"
+              style="position: static; display: inline-flex;"
+              title="Save to Favourites"
+            >
+              <%= isFav ? '❤️' : '🤍' %>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Gallery -->
+    <div class="gallery-grid">
+      <div class="gallery-main">
+        <img 
+          src="<%= images[0] %>" 
+          alt="<%= property.title %> Main Photo"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80';"
+        >
+      </div>
+      <div class="gallery-thumbs">
+        <% if (images.length > 1) { %>
+          <div class="gallery-thumb-item">
+            <img src="<%= images[1] %>" alt="Interior View 1" loading="lazy">
+          </div>
+        <% } %>
+        <% if (images.length > 2) { %>
+          <div class="gallery-thumb-item">
+            <img src="<%= images[2] %>" alt="Interior View 2" loading="lazy">
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Content Layout Grid -->
+    <div class="details-layout">
+      <!-- Left Column: Specs, Description, Amenities, Financials -->
+      <div class="details-main-col">
+        <!-- Key Specifications Grid -->
+        <div class="details-content-card">
+          <h3>Overview & Specifications</h3>
+          <div class="specs-overview-grid">
+            <div class="overview-box">
+              <span>Configuration</span>
+              <strong><%= property.bhk %> BHK</strong>
+            </div>
+            <div class="overview-box">
+              <span>Bathrooms</span>
+              <strong><%= property.bathrooms %> Baths</strong>
+            </div>
+            <div class="overview-box">
+              <span>Super Area</span>
+              <strong><%= property.areaSqFt %> sq ft</strong>
+            </div>
+            <div class="overview-box">
+              <span>Furnishing</span>
+              <strong><%= property.furnishing %></strong>
+            </div>
+            <div class="overview-box">
+              <span>Available From</span>
+              <strong><%= property.availableFrom || 'Immediately' %></strong>
+            </div>
+            <div class="overview-box">
+              <span>Preferred Tenant</span>
+              <strong><%= property.preferredTenant || 'Any' %></strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description Card -->
+        <div class="details-content-card">
+          <h3>About This Residence</h3>
+          <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-main); margin-bottom: 16px;">
+            <%= property.description %>
+          </p>
+          <div style="background: #f8fafc; padding: 14px 18px; border-radius: var(--radius-md); border-left: 4px solid var(--primary); font-size: 0.92rem; color: var(--text-muted);">
+            💡 <strong>Tenant Tip:</strong> This property has undergone physical verification by the Nestify regional verification team. Water supply, electricity, and society bylaws have been cross-checked.
+          </div>
+        </div>
+
+        <!-- Amenities Card -->
+        <div class="details-content-card">
+          <h3>Amenities & Features</h3>
+          <div class="amenities-full-list">
+            <% if (property.amenities && property.amenities.length > 0) { %>
+              <% property.amenities.forEach(function(amenity) { %>
+                <div class="amenity-full-item">
+                  <span class="amenity-check">✓</span>
+                  <span><%= amenity %></span>
+                </div>
+              <% }); %>
+            <% } else { %>
+              <div class="amenity-full-item"><span>Standard society amenities</span></div>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Financial Breakdown Card -->
+        <div class="details-content-card">
+          <h3>Rental & Financial Terms</h3>
+          <table class="financials-table">
+            <tbody>
+              <tr>
+                <td>Monthly Rent</td>
+                <td><%= formatINR(property.rentMonthly) %> / month</td>
+              </tr>
+              <tr>
+                <td>Security Deposit (Refundable)</td>
+                <td><%= formatINR(property.securityDeposit) %></td>
+              </tr>
+              <tr>
+                <td>Society Maintenance Charges</td>
+                <td><%= formatINR(property.maintenanceCharges) %> / month</td>
+              </tr>
+              <tr>
+                <td>Brokerage Commission</td>
+                <td style="color: var(--success);">₹0 (Direct Nestify Verified)</td>
+              </tr>
+              <tr>
+                <td>Lock-in Period</td>
+                <td>6 Months</td>
+              </tr>
+              <tr>
+                <td>Notice Period</td>
+                <td>1 Month</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Column: Owner Card & Schedule Visit Form -->
+      <aside class="details-sidebar-col" aria-label="Owner Information and Booking Inquiry">
+        <div class="booking-sidebar-card">
+          <!-- Owner Profile -->
+          <div class="owner-profile">
+            <div class="owner-avatar">
+              <%= (property.owner && property.owner.name) ? property.owner.name.charAt(0) : 'H' %>
+            </div>
+            <div>
+              <div class="owner-name"><%= (property.owner && property.owner.name) || 'Nestify Partner' %></div>
+              <div class="owner-tag">✓ <%= (property.owner && property.owner.type) || 'Verified Owner' %></div>
+              <div style="font-size: 0.8rem; color: #f59e0b; margin-top: 2px;">
+                ★ <%= (property.owner && property.owner.rating) || 4.8 %> Rating
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Contact Buttons -->
+          <div style="display: flex; gap: 8px; margin-bottom: 24px;">
+            <a href="tel:<%= (property.owner && property.owner.phone) || '+919876543210' %>" class="btn btn-outline btn-block btn-sm" style="flex: 1;">
+              📞 Call Owner
+            </a>
+            <a href="mailto:<%= (property.owner && property.owner.email) || 'host@leasestay.com' %>" class="btn btn-outline btn-block btn-sm" style="flex: 1;">
+              ✉️ Email
+            </a>
+          </div>
+
+          <!-- Schedule a Visit Form -->
+          <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 12px;">
+            Schedule a Free Visit
+          </h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">
+            Submit your details to coordinate a time for an in-person or video inspection.
+          </p>
+
+          <form action="/properties/inquiry" method="POST" class="inquiry-form">
+            <input type="hidden" name="propertyId" value="<%= propId %>">
+            <input type="hidden" name="propertyTitle" value="<%= property.title %>">
+            <input type="hidden" name="propertyCity" value="<%= property.city %>">
+
+            <div class="form-group">
+              <label for="tenantName">Your Full Name *</label>
+              <input 
+                type="text" 
+                id="tenantName" 
+                name="name" 
+                required 
+                placeholder="e.g. Rahul Sharma"
+                value="<%= locals.user ? locals.user.name : '' %>"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="tenantEmail">Email Address *</label>
+              <input 
+                type="email" 
+                id="tenantEmail" 
+                name="email" 
+                required 
+                placeholder="e.g. rahul@example.com"
+                value="<%= locals.user ? locals.user.email : '' %>"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="tenantPhone">Phone Number *</label>
+              <input 
+                type="tel" 
+                id="tenantPhone" 
+                name="phone" 
+                required 
+                placeholder="+91 98765 43210"
+                value="<%= locals.user ? locals.user.phone : '' %>"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="visitDate">Preferred Visit Date</label>
+              <input type="date" id="visitDate" name="preferredDate">
+            </div>
+
+            <div class="form-group">
+              <label for="tenantMessage">Message to Owner *</label>
+              <textarea 
+                id="tenantMessage" 
+                name="message" 
+                rows="3" 
+                required 
+                placeholder="Hi, I am interested in renting this <%= property.bhk %> BHK apartment. I work in..."
+              >Hi, I am interested in visiting this <%= property.bhk %> BHK in <%= property.locality %>, <%= property.city %>. Please share suitable timings.</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              Send Visit Enquiry
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Similar Properties Section -->
+    <% if (similar && similar.length > 0) { %>
+      <section style="margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border-light);">
+        <div class="section-title-wrap" style="text-align: left; margin-bottom: 28px;">
+          <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--dark);">Similar Homes in <%= property.city %></h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">You might also like these matching residences</p>
+        </div>
+
+        <div class="properties-grid">
+          <% similar.forEach(function(sim) { %>
+            <%- include('../partials/property-card', { property: sim }) %>
+          <% }); %>
+        </div>
+      </section>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<main class="section-padding" style="padding-top: 36px;">
+  <div class="container">
+    <!-- Header -->
+    <div style="margin-bottom: 32px;">
+      <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">
+        <a href="/">Home</a> / <span>Saved Favourites</span>
+      </div>
+      <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--dark);">My Saved Properties</h1>
+      <p style="color: var(--text-muted); font-size: 1rem;">
+        Keep track of rental apartments and villas you liked. Saved in your active session.
+      </p>
+    </div>
+
+    <!-- Properties or Empty State -->
+    <% if (properties && properties.length > 0) { %>
+      <div class="results-header">
+        <div class="results-count">
+          You have saved <strong><%= totalCount %></strong> <%= totalCount === 1 ? 'property' : 'properties' %>
+        </div>
+      </div>
+
+      <div class="properties-grid">
+        <% properties.forEach(function(property) { %>
+          <%- include('../partials/property-card', { property: property }) %>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <div class="empty-state-icon">🤍</div>
+        <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--dark); margin-bottom: 8px;">No Favourites Saved Yet</h2>
+        <p style="color: var(--text-muted); max-width: 480px; margin: 0 auto 24px;">
+          Click the heart icon on any property card or details page to add homes to your shortlist for quick comparison.
+        </p>
+        <a href="/properties" class="btn btn-primary btn-lg">Browse Rental Properties</a>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

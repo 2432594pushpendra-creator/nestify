@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Nestify - Find Verified Rental Homes in India' %></title>
+  <meta name="description" content="Discover premium rental properties, verified apartments, villas, and builder floors across India with Nestify. Built with Node.js, Express, EJS, and MongoDB.">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+
+  <!-- Top System Status Bar -->
+  <aside class="status-indicator-bar" aria-label="System Connection Status">
+    <div class="container status-indicator-content">
+      <div>
+        <span class="status-dot <%= mongoStatus && mongoStatus.connected ? 'active' : 'demo' %>"></span>
+        <strong>Database Status:</strong> <%= mongoStatus ? mongoStatus.status : 'Demo Mode' %>
+      </div>
+      <div>
+        <span>📍 32+ Verified Properties across Delhi, Kanpur, Bangalore, Mumbai, Noida & Lucknow</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Brand Logo -->
+      <a href="/" class="brand-logo" aria-label="Nestify Homepage">
+        <div class="brand-icon">🏠</div>
+        <span>Nest<strong>ify</strong></span>
+      </a>
+
+      <!-- Desktop & Mobile Navigation Links -->
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="/" class="nav-link <%= typeof activeNav !== 'undefined' && activeNav === 'home' ? 'active' : '' %>">Home</a>
+          </li>
+          <li>
+            <a href="/properties" class="nav-link <%= typeof activeNav !== 'undefined' && activeNav === 'properties' ? 'active' : '' %>">Explore Rentals</a>
+          </li>
+          <li>
+            <a href="/contact" class="nav-link <%= typeof activeNav !== 'undefined' && activeNav === 'contact' ? 'active' : '' %>">Contact & Support</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Header Action Items -->
+      <div class="header-actions">
+        <!-- Favourites Saved Pill -->
+        <a href="/favorites" class="fav-header-btn" title="View your saved favourite properties">
+          <span>❤️</span>
+          <span>Saved</span>
+          <span class="fav-badge" style="<%= (locals.favoritesCount > 0) ? 'display:inline-block;' : 'display:none;' %>">
+            <%= locals.favoritesCount || 0 %>
+          </span>
+        </a>
+
+        <!-- User Authentication State -->
+        <% if (locals.user) { %>
+          <div class="user-pill">
+            <div class="user-avatar-circle">
+              <%= locals.user.name.charAt(0).toUpperCase() %>
+            </div>
+            <span><%= locals.user.name.split(' ')[0] %></span>
+            <a href="/logout" class="btn btn-sm btn-outline" style="padding: 4px 8px; font-size: 0.78rem;">Logout</a>
+          </div>
+        <% } else { %>
+          <a href="/login" class="btn btn-sm btn-outline">Sign In</a>
+          <a href="/signup" class="btn btn-sm btn-primary">Sign Up</a>
+        <% } %>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Flash Notices -->
+  <%- include('flash') %>

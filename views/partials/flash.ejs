@@ -1,0 +1,8 @@
+<% if (locals.flash && flash.message) { %>
+  <div class="container flash-container">
+    <div class="alert alert-<%= flash.type === 'error' ? 'error' : 'success' %>">
+      <span><%= flash.message %></span>
+      <button type="button" class="alert-close" aria-label="Close alert">&times;</button>
+    </div>
+  </div>
+<% } %>

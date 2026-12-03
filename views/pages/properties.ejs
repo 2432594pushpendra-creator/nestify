@@ -1,0 +1,139 @@
+<%- include('../partials/header') %>
+
+<main class="section-padding" style="padding-top: 36px;">
+  <div class="container">
+    <!-- Breadcrumb & Page Title -->
+    <div style="margin-bottom: 24px;">
+      <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">
+        <a href="/">Home</a> / <span>Rental Properties</span>
+      </div>
+      <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--dark);">Explore Rental Properties in India</h1>
+      <p style="color: var(--text-muted); font-size: 1rem;">
+        Discover and filter 30+ verified apartments, villas, and independent homes with transparent monthly rents.
+      </p>
+    </div>
+
+    <!-- Filter Control Bar -->
+    <section class="filter-container" aria-label="Property Search and Filters">
+      <form action="/properties" method="GET" id="propertyFilterForm">
+        <div class="filter-grid">
+          <!-- Text Search -->
+          <div class="filter-group">
+            <label for="searchInput">Search Keywords</label>
+            <input 
+              type="text" 
+              name="search" 
+              id="searchInput" 
+              placeholder="e.g. Noida Sector 137, Civil Lines, Pool..."
+              value="<%= query.search || '' %>"
+            >
+          </div>
+
+          <!-- City Filter -->
+          <div class="filter-group">
+            <label for="cityFilter">City</label>
+            <select name="city" id="cityFilter">
+              <option value="All Cities">All Cities</option>
+              <% allCities.forEach(function(c) { %>
+                <option value="<%= c %>" <%= (query.city === c) ? 'selected' : '' %>><%= c %></option>
+              <% }); %>
+            </select>
+          </div>
+
+          <!-- Property Type Filter -->
+          <div class="filter-group">
+            <label for="propertyTypeFilter">Property Type</label>
+            <select name="propertyType" id="propertyTypeFilter">
+              <option value="All Types">All Property Types</option>
+              <option value="Apartment" <%= query.propertyType === 'Apartment' ? 'selected' : '' %>>Apartment</option>
+              <option value="Villa" <%= query.propertyType === 'Villa' ? 'selected' : '' %>>Villa</option>
+              <option value="Builder Floor" <%= query.propertyType === 'Builder Floor' ? 'selected' : '' %>>Builder Floor</option>
+              <option value="Studio" <%= query.propertyType === 'Studio' ? 'selected' : '' %>>Studio</option>
+              <option value="Penthouse" <%= query.propertyType === 'Penthouse' ? 'selected' : '' %>>Penthouse</option>
+              <option value="Independent House" <%= query.propertyType === 'Independent House' ? 'selected' : '' %>>Independent House</option>
+            </select>
+          </div>
+
+          <!-- BHK Filter -->
+          <div class="filter-group">
+            <label for="bhkFilter">Bedrooms (BHK)</label>
+            <select name="bhk" id="bhkFilter">
+              <option value="All BHK">All BHK</option>
+              <option value="1" <%= query.bhk === '1' ? 'selected' : '' %>>1 BHK</option>
+              <option value="2" <%= query.bhk === '2' ? 'selected' : '' %>>2 BHK</option>
+              <option value="3" <%= query.bhk === '3' ? 'selected' : '' %>>3 BHK</option>
+              <option value="4" <%= query.bhk === '4' ? 'selected' : '' %>>4+ BHK Luxury</option>
+            </select>
+          </div>
+
+          <!-- Max Rent Slider / Input -->
+          <div class="filter-group">
+            <label for="maxRent">
+              Max Rent: <strong id="maxRentVal" style="color: var(--primary);"><%= query.maxRent ? formatINR(query.maxRent) : '₹2,00,000' %></strong>
+            </label>
+            <input 
+              type="range" 
+              name="maxRent" 
+              id="maxRent" 
+              min="10000" 
+              max="200000" 
+              step="5000" 
+              value="<%= query.maxRent || 200000 %>"
+            >
+          </div>
+
+          <!-- Sort Filter -->
+          <div class="filter-group">
+            <label for="sortFilter">Sort By</label>
+            <select name="sort" id="sortFilter">
+              <option value="featured" <%= (!query.sort || query.sort === 'featured') ? 'selected' : '' %>>Featured & Newest</option>
+              <option value="rent_asc" <%= query.sort === 'rent_asc' ? 'selected' : '' %>>Lowest Rent First</option>
+              <option value="rent_desc" <%= query.sort === 'rent_desc' ? 'selected' : '' %>>Highest Rent First</option>
+              <option value="area_desc" <%= query.sort === 'area_desc' ? 'selected' : '' %>>Largest Area (Sq Ft)</option>
+            </select>
+          </div>
+
+          <!-- Filter Action Buttons -->
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Apply Filters</button>
+            <a href="/properties" id="resetFilters" class="btn btn-outline" title="Reset all search filters">Reset</a>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Results Count & Active Filter Indicator -->
+    <div class="results-header">
+      <div class="results-count">
+        Showing <strong><%= totalCount %></strong> Available <%= totalCount === 1 ? 'Property' : 'Properties' %>
+        <% if (query.city && query.city !== 'All Cities') { %> in <span style="color: var(--primary);"><%= query.city %></span><% } %>
+      </div>
+      <div>
+        <span style="font-size: 0.88rem; color: var(--text-muted);">
+          Verified listings with direct owner contact
+        </span>
+      </div>
+    </div>
+
+    <!-- Properties Grid -->
+    <% if (properties && properties.length > 0) { %>
+      <div class="properties-grid">
+        <% properties.forEach(function(property) { %>
+          <%- include('../partials/property-card', { property: property }) %>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <!-- Empty State -->
+      <div class="empty-state">
+        <div class="empty-state-icon">🔍</div>
+        <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--dark); margin-bottom: 8px;">No Properties Match Your Search</h2>
+        <p style="color: var(--text-muted); max-width: 480px; margin: 0 auto 24px;">
+          We couldn't find any rental properties matching your current filter criteria. Try adjusting your budget, selecting "All Cities", or clearing the search terms.
+        </p>
+        <a href="/properties" class="btn btn-primary">Clear All Filters</a>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

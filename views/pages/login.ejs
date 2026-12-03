@@ -1,0 +1,86 @@
+<%- include('../partials/header') %>
+
+<main class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div style="font-size: 2.2rem; margin-bottom: 8px;">🔑</div>
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-subtitle">Sign in to your Nestify tenant or owner account</p>
+    </div>
+
+    <!-- College Viva Demo Credentials Quick Fill Box -->
+    <div class="demo-credentials-box">
+      <strong>🎓 Demo / Viva Quick Login:</strong>
+      <div style="margin-bottom: 6px;">
+        Tenant: <code>tenant@nestify.com</code> (Pass: <code>password123</code>)
+      </div>
+      <div style="margin-bottom: 10px;">
+        Owner: <code>owner@nestify.com</code> (Pass: <code>password123</code>)
+      </div>
+      <button 
+        type="button" 
+        id="fillDemoBtn" 
+        class="btn btn-sm btn-outline" 
+        style="font-size: 0.8rem; padding: 4px 10px;"
+      >
+        ⚡ Auto-fill Tenant Demo Account
+      </button>
+    </div>
+
+    <!-- Error Alert -->
+    <% if (error) { %>
+      <div class="alert alert-error" style="margin-bottom: 20px;">
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <!-- Login Form -->
+    <form action="/login" method="POST">
+      <div class="form-group">
+        <label for="loginEmail" class="form-label">Email Address</label>
+        <input 
+          type="email" 
+          id="loginEmail" 
+          name="email" 
+          class="form-control" 
+          placeholder="name@example.com" 
+          required 
+          value="<%= email || '' %>"
+        >
+      </div>
+
+      <div class="form-group">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <label for="loginPassword" class="form-label" style="margin-bottom: 0;">Password</label>
+          <a href="#" style="font-size: 0.82rem; color: var(--primary);" onclick="alert('Password reset link simulated in demo.'); return false;">Forgot?</a>
+        </div>
+        <input 
+          type="password" 
+          id="loginPassword" 
+          name="password" 
+          class="form-control" 
+          placeholder="••••••••" 
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 10px;">
+        Sign In to Nestify
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; font-size: 0.92rem; color: var(--text-muted);">
+      Don't have an account yet? 
+      <a href="/signup" style="color: var(--primary); font-weight: 700;">Create an account</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  document.getElementById('fillDemoBtn')?.addEventListener('click', function() {
+    document.getElementById('loginEmail').value = 'tenant@nestify.com';
+    document.getElementById('loginPassword').value = 'password123';
+  });
+</script>
+
+<%- include('../partials/footer') %>

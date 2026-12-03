@@ -1,0 +1,127 @@
+<%- include('../partials/header') %>
+
+<main class="auth-wrapper">
+  <div class="auth-card" style="max-width: 520px;">
+    <div class="auth-header">
+      <div style="font-size: 2.2rem; margin-bottom: 8px;">✨</div>
+      <h1 class="auth-title">Create an Account</h1>
+      <p class="auth-subtitle">Join Nestify to save favourites and schedule property visits</p>
+    </div>
+
+    <!-- Error Alert -->
+    <% if (error) { %>
+      <div class="alert alert-error" style="margin-bottom: 20px;">
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <!-- Signup Form -->
+    <form action="/signup" method="POST">
+      <!-- Role Choice -->
+      <div class="form-group">
+        <label class="form-label">I want to:</label>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <label style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--border-light); border-radius: var(--radius-md); cursor: pointer;">
+            <input type="radio" name="role" value="tenant" checked>
+            <span style="font-size: 0.9rem; font-weight: 600;">Rent a Home (Tenant)</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--border-light); border-radius: var(--radius-md); cursor: pointer;">
+            <input type="radio" name="role" value="owner" <%= (formData && formData.role === 'owner') ? 'checked' : '' %>>
+            <span style="font-size: 0.9rem; font-weight: 600;">List Property (Owner)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="signupName" class="form-label">Full Name *</label>
+        <input 
+          type="text" 
+          id="signupName" 
+          name="name" 
+          class="form-control" 
+          placeholder="e.g. Priyanshu Gupta" 
+          required 
+          value="<%= (formData && formData.name) || '' %>"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="signupEmail" class="form-label">Email Address *</label>
+        <input 
+          type="email" 
+          id="signupEmail" 
+          name="email" 
+          class="form-control" 
+          placeholder="priyanshu@example.com" 
+          required 
+          value="<%= (formData && formData.email) || '' %>"
+        >
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div class="form-group">
+          <label for="signupPhone" class="form-label">Phone Number</label>
+          <input 
+            type="tel" 
+            id="signupPhone" 
+            name="phone" 
+            class="form-control" 
+            placeholder="+91 98765 43210" 
+            value="<%= (formData && formData.phone) || '' %>"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="signupCity" class="form-label">Current City</label>
+          <input 
+            type="text" 
+            id="signupCity" 
+            name="city" 
+            class="form-control" 
+            placeholder="e.g. Kanpur / Noida" 
+            value="<%= (formData && formData.city) || '' %>"
+          >
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div class="form-group">
+          <label for="signupPassword" class="form-label">Password *</label>
+          <input 
+            type="password" 
+            id="signupPassword" 
+            name="password" 
+            class="form-control" 
+            placeholder="Min 6 characters" 
+            required 
+            minlength="6"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Confirm Password *</label>
+          <input 
+            type="password" 
+            id="confirmPassword" 
+            name="confirmPassword" 
+            class="form-control" 
+            placeholder="Re-type password" 
+            required 
+            minlength="6"
+          >
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 10px;">
+        Create My Account
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; font-size: 0.92rem; color: var(--text-muted);">
+      Already have an account? 
+      <a href="/login" style="color: var(--primary); font-weight: 700;">Sign in here</a>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

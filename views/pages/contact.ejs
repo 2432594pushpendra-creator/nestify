@@ -1,0 +1,167 @@
+<%- include('../partials/header') %>
+
+<main class="section-padding" style="padding-top: 36px;">
+  <div class="container">
+    <!-- Header -->
+    <div style="text-align: center; max-width: 680px; margin: 0 auto 48px;">
+      <span class="section-badge">Get in Touch</span>
+      <h1 style="font-size: 2.4rem; font-weight: 800; color: var(--dark); margin-bottom: 12px;">Contact Nestify Support</h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">
+        Have a question about a rental listing, need help scheduling a tour, or wish to list your residential building? We are here to help.
+      </p>
+    </div>
+
+    <!-- Contact Grid -->
+    <div class="contact-grid">
+      <!-- Left Column: Form -->
+      <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 36px; box-shadow: var(--shadow-sm);">
+        <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--dark); margin-bottom: 20px;">Send Us a Message</h2>
+
+        <% if (success) { %>
+          <div class="alert alert-success">
+            <span><%= success %></span>
+          </div>
+        <% } %>
+
+        <% if (error) { %>
+          <div class="alert alert-error">
+            <span><%= error %></span>
+          </div>
+        <% } %>
+
+        <form action="/contact" method="POST">
+          <div class="form-group">
+            <label for="contactName" class="form-label">Full Name *</label>
+            <input 
+              type="text" 
+              id="contactName" 
+              name="name" 
+              class="form-control" 
+              required 
+              placeholder="e.g. Ankit Bajpai"
+              value="<%= locals.user ? locals.user.name : '' %>"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="contactEmail" class="form-label">Email Address *</label>
+            <input 
+              type="email" 
+              id="contactEmail" 
+              name="email" 
+              class="form-control" 
+              required 
+              placeholder="ankit@example.com"
+              value="<%= locals.user ? locals.user.email : '' %>"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="contactSubject" class="form-label">Subject</label>
+            <input 
+              type="text" 
+              id="contactSubject" 
+              name="subject" 
+              class="form-control" 
+              placeholder="e.g. Inquiry regarding Kanpur Villa / Listing assistance"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage" class="form-label">Your Message *</label>
+            <textarea 
+              id="contactMessage" 
+              name="message" 
+              rows="5" 
+              class="form-control" 
+              required 
+              placeholder="Write your query or question here..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column: Regional Hubs & Details -->
+      <div>
+        <!-- Regional Offices Card -->
+        <div class="contact-card-info">
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--dark); margin-bottom: 16px;">Regional Branch Offices</h3>
+
+          <div style="margin-bottom: 20px;">
+            <strong style="color: var(--dark); display: block; font-size: 1rem;">🏢 Kanpur Main Office</strong>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              B-14 Civil Lines, Near Green Park Stadium, Kanpur, Uttar Pradesh 208001
+            </p>
+            <span style="font-size: 0.85rem; color: var(--primary);">Tel: +91 94150 88219</span>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <strong style="color: var(--dark); display: block; font-size: 1rem;">🏢 Noida & NCR Corporate Hub</strong>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Tower 3, Logix Cyber Park, Sector 62, Noida, Uttar Pradesh 201309
+            </p>
+            <span style="font-size: 0.85rem; color: var(--primary);">Tel: +91 98712 34567</span>
+          </div>
+
+          <div>
+            <strong style="color: var(--dark); display: block; font-size: 1rem;">🏢 Bangalore Innovation Center</strong>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560038
+            </p>
+            <span style="font-size: 0.85rem; color: var(--primary);">Tel: +91 98450 12890</span>
+          </div>
+        </div>
+
+        <!-- Help Desk info -->
+        <div class="contact-card-info" style="background: #f8fafc;">
+          <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 12px;">Customer Support Desk</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px;">
+            Our customer verification and tenant relationship desk is available Monday through Saturday from 9:00 AM to 8:00 PM IST.
+          </p>
+          <div style="font-size: 0.9rem; color: var(--dark); line-height: 1.8;">
+            ✉️ <strong>Support Email:</strong> support@nestify.com<br>
+            🚨 <strong>Tenant Escalations:</strong> disputes@nestify.com<br>
+            💬 <strong>WhatsApp Helpline:</strong> +91 98712 34567
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion / Cards Section -->
+    <section style="margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--border-light);">
+      <div class="section-title-wrap">
+        <span class="section-badge">Common Questions</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+        <div style="background: #ffffff; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+          <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 8px;">How are listings verified on Nestify?</h4>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Every property listed on Nestify is verified by our field agents or vetted using property tax receipts, electricity bills, and owner government IDs to prevent false listings.
+          </p>
+        </div>
+
+        <div style="background: #ffffff; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+          <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 8px;">Is there any brokerage commission?</h4>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            No! Direct owner listings on Nestify carry ₹0 brokerage commission. You deal directly with the property owner with complete price transparency.
+          </p>
+        </div>
+
+        <div style="background: #ffffff; padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+          <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 8px;">How does the database fallback work?</h4>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            When connected to MongoDB, Nestify queries the persistent database. If MongoDB is offline, Nestify automatically activates in-memory fallback mode so all 32+ demo listings remain fully browsable.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

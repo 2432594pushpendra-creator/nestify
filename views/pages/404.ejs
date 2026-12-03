@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+
+<main class="section-padding" style="padding-top: 60px; min-height: 60vh; display: flex; align-items: center;">
+  <div class="container" style="text-align: center; max-width: 600px; margin: 0 auto;">
+    <div style="font-size: 5rem; font-weight: 900; color: var(--primary); line-height: 1; margin-bottom: 16px;">
+      404
+    </div>
+    <h1 style="font-size: 2rem; font-weight: 800; color: var(--dark); margin-bottom: 12px;">
+      Page Not Found
+    </h1>
+    <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 32px; line-height: 1.6;">
+      <%= typeof message !== 'undefined' ? message : "The property or page you are looking for doesn't exist or has been leased out." %>
+    </p>
+
+    <!-- Return Actions -->
+    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+      <a href="/" class="btn btn-primary btn-lg">Back to Homepage</a>
+      <a href="/properties" class="btn btn-outline btn-lg">Explore All Properties</a>
+    </div>
+
+    <!-- Quick Search -->
+    <div style="margin-top: 40px; background: #ffffff; padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--border-light);">
+      <form action="/properties" method="GET" style="display: flex; gap: 8px;">
+        <input 
+          type="text" 
+          name="search" 
+          placeholder="Search by city (e.g. Kanpur, Noida)..." 
+          class="form-control"
+          style="flex: 1;"
+        >
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
