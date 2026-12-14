@@ -2,27 +2,7 @@ import bcrypt from 'bcryptjs';
 import { User } from '../models/User.js';
 import { getMongoStatus } from '../config/db.js';
 
-// Pre-seeded in-memory demo accounts for testing without MongoDB
-export const demoUsers = [
-  {
-    id: 'user-demo-1',
-    name: 'Aarav Sharma',
-    email: 'tenant@nestify.com',
-    passwordHash: bcrypt.hashSync('password123', 10),
-    role: 'tenant',
-    phone: '+91 98765 12345',
-    city: 'Kanpur',
-  },
-  {
-    id: 'user-demo-2',
-    name: 'Vikram Malhotra',
-    email: 'owner@nestify.com',
-    passwordHash: bcrypt.hashSync('password123', 10),
-    role: 'owner',
-    phone: '+91 98111 22334',
-    city: 'Delhi',
-  },
-];
+const memoryUsers = [];
 
 export const getLogin = (req, res) => {
   if (req.session.user) {
@@ -71,19 +51,18 @@ export const postLogin = async (req, res) => {
       }
     }
 
-    // Check demo users if not found or Mongo offline
     if (!matchedUser) {
-      const demoUser = demoUsers.find(u => u.email.toLowerCase() === email.toLowerCase().trim());
-      if (demoUser) {
-        const matches = await bcrypt.compare(password, demoUser.passwordHash);
+      const memoryUser = memoryUsers.find(u => u.email.toLowerCase() === email.toLowerCase().trim());
+      if (memoryUser) {
+        const matches = await bcrypt.compare(password, memoryUser.passwordHash);
         if (matches) {
           matchedUser = {
-            id: demoUser.id,
-            name: demoUser.name,
-            email: demoUser.email,
-            role: demoUser.role,
-            phone: demoUser.phone,
-            city: demoUser.city,
+            id: memoryUser.id,
+            name: memoryUser.name,
+            email: memoryUser.email,
+            role: memoryUser.role,
+            phone: memoryUser.phone,
+            city: memoryUser.city,
           };
         }
       }
@@ -92,13 +71,12 @@ export const postLogin = async (req, res) => {
     if (!matchedUser) {
       return res.render('pages/login', {
         title: 'Sign In to Nestify',
-        error: 'Invalid email or password. Hint: Try tenant@nestify.com with password: password123',
+        error: 'Invalid email or password.',
         email,
         activeNav: 'login',
       });
     }
 
-    // Store in session
     req.session.user = matchedUser;
     req.session.flash = {
       type: 'success',
@@ -193,8 +171,7 @@ export const postSignup = async (req, res) => {
         city: newUser.city,
       };
     } else {
-      // In-memory registration
-      const existing = demoUsers.find(u => u.email === cleanEmail);
+      const existing = memoryUsers.find(u => u.email === cleanEmail);
       if (existing) {
         return res.render('pages/signup', {
           title: 'Create an Account - Nestify',
@@ -206,7 +183,7 @@ export const postSignup = async (req, res) => {
 
       const salt = await bcrypt.genSalt(10);
       const passwordHash = await bcrypt.hash(password, salt);
-      const newDemoUser = {
+      const newMemoryUser = {
         id: `user-${Date.now()}`,
         name: name.trim(),
         email: cleanEmail,
@@ -215,15 +192,15 @@ export const postSignup = async (req, res) => {
         phone: phone || '',
         city: city || '',
       };
-      demoUsers.push(newDemoUser);
+      memoryUsers.push(newMemoryUser);
 
       req.session.user = {
-        id: newDemoUser.id,
-        name: newDemoUser.name,
-        email: newDemoUser.email,
-        role: newDemoUser.role,
-        phone: newDemoUser.phone,
-        city: newDemoUser.city,
+        id: newMemoryUser.id,
+        name: newMemoryUser.name,
+        email: newMemoryUser.email,
+        role: newMemoryUser.role,
+        phone: newMemoryUser.phone,
+        city: newMemoryUser.city,
       };
     }
 
@@ -236,7 +213,7 @@ export const postSignup = async (req, res) => {
   } catch (error) {
     console.error('Signup error:', error);
     res.render('pages/signup', {
-      title: 'Create an Account - LeaseStay',
+      title: 'Create an Account - Nestify',
       error: error.message || 'Unable to register account. Please try again.',
       formData: req.body,
       activeNav: 'signup',

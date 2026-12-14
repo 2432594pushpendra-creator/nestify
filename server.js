@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'path';
+import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'url';
 import session from 'express-session';
 import dotenv from 'dotenv';
@@ -17,6 +18,11 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const sessionSecret = process.env.SESSION_SECRET || (process.env.NODE_ENV === 'production' ? '' : randomBytes(32).toString('hex'));
+
+if (!sessionSecret) {
+  throw new Error('SESSION_SECRET must be set to a unique, secure value in production.');
+}
 
 // Connect to MongoDB (non-blocking with in-memory fallback)
 connectDB();
@@ -35,7 +41,7 @@ app.use(express.json());
 // Session Configuration
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || 'nestify-super-secret-session-key-2025',
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: true,
     cookie: {
